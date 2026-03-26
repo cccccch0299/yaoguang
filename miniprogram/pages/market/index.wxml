@@ -1,0 +1,62 @@
+<navigation-bar
+  title="非遗好物与文旅预约"
+  back="{{true}}"
+  color="#243833"
+  background="rgba(251, 247, 239, 0.96)"
+></navigation-bar>
+
+<scroll-view class="page-scroll" scroll-y type="list">
+  <view class="page-shell market-page">
+    <view class="surface-card market-hero">
+      <text class="tiny-label">商业变现区</text>
+      <text class="market-hero__title">把电商购买、文旅预约与附码解锁串成一个完整体验</text>
+      <text class="market-hero__summary">文创产品可加入购物车，活动支持查看档期与在线预约，实体产品可扫码解锁专属数字内容。</text>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view>
+          <text class="section-title">非遗好物</text>
+          <text class="section-subtitle">文创展示、下单转化与数字权益联动。</text>
+        </view>
+      </view>
+      <view class="product-list">
+        <view wx:for="{{products}}" wx:key="title" class="outline-card product-card">
+          <view class="row-between">
+            <text class="product-card__tag">{{item.tag}}</text>
+            <text class="product-card__price">{{item.price}}</text>
+          </view>
+          <text class="product-card__title">{{item.title}}</text>
+          <text class="product-card__summary">{{item.summary}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view>
+          <text class="section-title">文旅预约</text>
+          <text class="section-subtitle">查看场次、填写表单并完成线下活动报名。</text>
+        </view>
+      </view>
+      <view class="booking-list">
+        <view wx:for="{{bookings}}" wx:key="title" class="surface-card booking-card">
+          <view class="row-between">
+            <text class="booking-card__title">{{item.title}}</text>
+            <text class="booking-card__date">{{item.date}}</text>
+          </view>
+          <text class="booking-card__summary">{{item.summary}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="surface-card unlock-panel" bindtap="onActionHint">
+        <text class="tiny-label">附码解锁</text>
+        <text class="unlock-panel__title">扫描实体产品上的二维码，领取隐藏数字内容</text>
+        <text class="unlock-panel__summary">可解锁专属故事、限定头像框、深度图文与线下活动彩蛋。</text>
+        <text class="unlock-panel__cta">查看扫码入口说明</text>
+      </view>
+    </view>
+  </view>
+</scroll-view>

@@ -1,0 +1,68 @@
+<navigation-bar
+  title="女书学习社"
+  back="{{true}}"
+  color="#243833"
+  background="rgba(251, 247, 239, 0.96)"
+></navigation-bar>
+
+<scroll-view class="page-scroll" scroll-y type="list">
+  <view class="page-shell learning-page">
+    <view class="surface-card learning-hero">
+      <text class="tiny-label">学习与打卡</text>
+      <text class="learning-hero__title">从入门认知到稳定练习，把女书书写变成可持续的陪伴体验</text>
+      <text class="learning-hero__summary">目标是保持停留时长高于 6 分钟，并把完成率稳定在 78% 以上。</text>
+      <view class="metric-row learning-hero__metrics">
+        <view class="metric-chip">
+          <text class="metric-value">38</text>
+          <text class="metric-label">已学字符</text>
+        </view>
+        <view class="metric-chip">
+          <text class="metric-value">12</text>
+          <text class="metric-label">连签天数</text>
+        </view>
+        <view class="metric-chip">
+          <text class="metric-value">78%</text>
+          <text class="metric-label">本周完成率</text>
+        </view>
+      </view>
+      <view class="primary-button" bindtap="onStartPractice">继续今日练习</view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view>
+          <text class="section-title">课程进度</text>
+          <text class="section-subtitle">图文、视频演示与跟练流程组合呈现。</text>
+        </view>
+      </view>
+      <view class="lesson-list">
+        <view wx:for="{{lessons}}" wx:key="title" class="outline-card lesson-card">
+          <view class="row-between">
+            <text class="lesson-card__title">{{item.title}}</text>
+            <text class="lesson-card__duration">{{item.duration}}</text>
+          </view>
+          <text class="lesson-card__summary">{{item.summary}}</text>
+          <view class="progress-bar lesson-card__progress">
+            <view class="progress-value" style="width: {{item.progress}}%;"></view>
+          </view>
+          <text class="lesson-card__progress-text">当前进度 {{item.progress}}%</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view>
+          <text class="section-title">打卡机制</text>
+          <text class="section-subtitle">记录学习进度并生成可回访的数字日签。</text>
+        </view>
+      </view>
+      <view class="practice-list">
+        <view wx:for="{{practices}}" wx:key="title" class="surface-card practice-card">
+          <text class="practice-card__title">{{item.title}}</text>
+          <text class="practice-card__summary">{{item.summary}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

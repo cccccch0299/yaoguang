@@ -1,0 +1,42 @@
+<navigation-bar
+  title="瑶光故事集"
+  back="{{true}}"
+  color="#243833"
+  background="rgba(251, 247, 239, 0.96)"
+></navigation-bar>
+
+<scroll-view class="page-scroll" scroll-y type="list">
+  <view class="page-shell story-page">
+    <view class="surface-card featured-story">
+      <view class="row-between">
+        <text class="tiny-label">音频 / 图文 / 视频</text>
+        <text class="featured-story__meta">{{featured.meta}}</text>
+      </view>
+      <text class="featured-story__title">{{featured.title}}</text>
+      <text class="featured-story__summary">{{featured.summary}}</text>
+      <view class="row-between featured-story__footer">
+        <view class="tag">{{featured.type}}</view>
+        <view class="ghost-button" bindtap="onCollect">收藏内容</view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view>
+          <text class="section-title">持续更新</text>
+          <text class="section-subtitle">从人物故事到文化解读，再到在地风物，构成内容聚合模块。</text>
+        </view>
+      </view>
+      <view class="story-list">
+        <view wx:for="{{stories}}" wx:key="title" class="outline-card story-card">
+          <view class="row-between">
+            <text class="story-card__type">{{item.type}}</text>
+            <text class="story-card__meta">{{item.meta}}</text>
+          </view>
+          <text class="story-card__title">{{item.title}}</text>
+          <text class="story-card__summary">{{item.summary}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

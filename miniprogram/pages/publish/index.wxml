@@ -1,0 +1,69 @@
+<navigation-bar
+  title="瑶光创作台"
+  back="{{false}}"
+  color="#243833"
+  background="rgba(251, 247, 239, 0.92)"
+></navigation-bar>
+
+<scroll-view class="page-scroll" scroll-y type="list">
+  <view class="page-shell publish-page">
+    <view class="surface-card publish-hero">
+      <text class="tiny-label">中间发布入口</text>
+      <text class="publish-hero__title">从一段图文、一支短片或一则札记开始共创</text>
+      <text class="publish-hero__summary">支持图片、视频与文字内容，适配女书书写、刺绣、线下活动回访等多种表达。</text>
+    </view>
+
+    <view class="mode-list">
+      <view
+        wx:for="{{modes}}"
+        wx:key="mode"
+        class="surface-card mode-card {{activeMode === item.mode ? 'mode-card--active' : ''}}"
+        bindtap="onSwitchMode"
+        data-mode="{{item.mode}}"
+      >
+        <text class="mode-card__title">{{item.title}}</text>
+        <text class="mode-card__summary">{{item.summary}}</text>
+      </view>
+    </view>
+
+    <view class="surface-card composer-card">
+      <text class="composer-card__label">内容描述</text>
+      <textarea
+        class="composer-card__textarea"
+        maxlength="300"
+        placeholder="写下这次创作的缘起、过程或想分享的感受"
+        value="{{caption}}"
+        bindinput="onCaptionInput"
+      ></textarea>
+      <view class="composer-card__upload" bindtap="onChooseAsset">
+        <text class="composer-card__upload-title">
+          {{activeMode === 'video' ? '上传视频与封面' : activeMode === 'note' ? '添加题签封面' : '上传图片与细节图'}}
+        </text>
+        <text class="composer-card__upload-summary">支持插入话题标签、作品过程和作品细节。</text>
+      </view>
+      <view class="tag-row composer-card__topics">
+        <text wx:for="{{topics}}" wx:key="*this" class="tag">{{item}}</text>
+      </view>
+      <view class="row-between composer-card__actions">
+        <view class="ghost-button" bindtap="onSaveDraft">保存草稿</view>
+        <view class="primary-button" bindtap="onSubmit">提交发布</view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view>
+          <text class="section-title">草稿箱</text>
+          <text class="section-subtitle">为频繁回访设计，让用户可以随时继续编辑。</text>
+        </view>
+      </view>
+      <view class="draft-list">
+        <view wx:for="{{drafts}}" wx:key="title" class="outline-card draft-card">
+          <text class="draft-card__title">{{item.title}}</text>
+          <text class="draft-card__meta">{{item.updatedAt}}</text>
+          <text class="draft-card__status">{{item.status}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

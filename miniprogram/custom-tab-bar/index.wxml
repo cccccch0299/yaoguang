@@ -1,0 +1,41 @@
+<view wx:if="{{showComposer}}" class="composer-mask" bindtap="closeComposer"></view>
+
+<view wx:if="{{showComposer}}" class="composer-sheet" catchtap="noop">
+  <view class="composer-sheet__header">
+    <text class="composer-sheet__title">瑶光发布</text>
+    <text class="composer-sheet__desc">选择更适合这次表达的方式</text>
+  </view>
+  <view class="composer-sheet__grid">
+    <view
+      wx:for="{{composerActions}}"
+      wx:key="mode"
+      class="composer-action"
+      bindtap="openComposerAction"
+      data-mode="{{item.mode}}"
+    >
+      <view class="composer-action__seal">{{item.symbol}}</view>
+      <text class="composer-action__title">{{item.title}}</text>
+      <text class="composer-action__summary">{{item.summary}}</text>
+    </view>
+  </view>
+</view>
+
+<view class="tabbar-wrap">
+  <view class="tabbar-shell">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="pagePath"
+      class="tabbar-item {{selected === index ? 'tabbar-item--active' : ''}} {{item.isAction ? 'tabbar-item--action' : ''}}"
+      bindtap="onTabTap"
+      data-index="{{index}}"
+      data-path="{{item.pagePath}}"
+      data-action="{{item.isAction}}"
+    >
+      <view wx:if="{{!item.isAction}}" class="tabbar-item__icon">{{item.symbol}}</view>
+      <view wx:else class="tabbar-item__publish">
+        <view class="tabbar-item__publish-core">{{item.symbol}}</view>
+      </view>
+      <text class="tabbar-item__label">{{item.text}}</text>
+    </view>
+  </view>
+</view>

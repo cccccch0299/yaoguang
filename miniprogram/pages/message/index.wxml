@@ -1,0 +1,37 @@
+<navigation-bar
+  title="消息中心"
+  back="{{false}}"
+  color="#243833"
+  background="rgba(251, 247, 239, 0.92)"
+></navigation-bar>
+
+<scroll-view class="page-scroll" scroll-y type="list">
+  <view class="page-shell message-page">
+    <view class="row-between">
+      <view>
+        <text class="section-title">消息概览</text>
+        <text class="section-subtitle">互动提醒、系统通知与服务消息集中管理。</text>
+      </view>
+      <text class="section-link" bindtap="onMarkAllRead">全部标记已读</text>
+    </view>
+
+    <view class="summary-list">
+      <view wx:for="{{summaryCards}}" wx:key="title" class="surface-card summary-card">
+        <text class="summary-card__title">{{item.title}}</text>
+        <text class="summary-card__count">{{item.count}}</text>
+        <text class="summary-card__summary">{{item.summary}}</text>
+      </view>
+    </view>
+
+    <view class="message-list">
+      <view wx:for="{{messages}}" wx:key="title" class="surface-card message-card">
+        <view class="row-between">
+          <text class="message-card__tag">{{item.tag}}</text>
+          <text class="message-card__time">{{item.time}}</text>
+        </view>
+        <text class="message-card__title">{{item.title}}</text>
+        <text class="message-card__summary">{{item.summary}}</text>
+      </view>
+    </view>
+  </view>
+</scroll-view>

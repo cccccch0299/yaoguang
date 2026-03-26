@@ -1,0 +1,95 @@
+page {
+  height: 100vh;
+}
+
+.profile-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.profile-hero {
+  padding: 30rpx;
+}
+
+.profile-hero__name {
+  display: block;
+  font-size: 38rpx;
+  font-family: "STSong", "Songti SC", serif;
+  line-height: 1.4;
+}
+
+.profile-hero__level {
+  display: block;
+  margin-top: 10rpx;
+  color: var(--ink-700);
+  font-size: 24rpx;
+}
+
+.profile-hero__seal {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 600;
+  background: linear-gradient(135deg, #235b53 0%, #4e8b7f 100%);
+}
+
+.profile-hero__metrics {
+  margin: 24rpx 0 18rpx;
+}
+
+.profile-hero__footer {
+  margin-top: 20rpx;
+}
+
+.shortcut-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18rpx;
+}
+
+.shortcut-card {
+  width: calc((100% - 18rpx) / 2);
+  min-height: 112rpx;
+  padding: 26rpx;
+  display: flex;
+  align-items: center;
+}
+
+.shortcut-card__title {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.task-card {
+  padding: 26rpx;
+}
+
+.task-card__title {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.task-card__reward {
+  color: var(--accent);
+  font-size: 22rpx;
+}
+
+.task-card__summary {
+  display: block;
+  margin-top: 12rpx;
+  color: var(--ink-700);
+  font-size: 24rpx;
+  line-height: 1.7;
+}

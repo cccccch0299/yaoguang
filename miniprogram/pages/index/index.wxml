@@ -1,0 +1,187 @@
+<navigation-bar
+  title="瑶光 小程序首页"
+  back="{{false}}"
+  color="#243833"
+  background="rgba(251, 247, 239, 0.92)"
+></navigation-bar>
+
+<scroll-view class="page-scroll" scroll-y type="list">
+  <view class="page-shell home-page">
+    <view class="surface-card search-bar" bindtap="onSearchTap">
+      <view class="search-icon"></view>
+      <text class="search-placeholder">搜商品、故事、用户与活动</text>
+      <text class="search-action">探索</text>
+    </view>
+
+    <view class="hero-section">
+      <swiper
+        class="hero-swiper"
+        circular
+        autoplay
+        interval="4200"
+        duration="520"
+        indicator-dots
+        indicator-color="rgba(255, 255, 255, 0.35)"
+        indicator-active-color="#ffffff"
+      >
+        <swiper-item wx:for="{{banners}}" wx:key="title">
+          <view class="hero-card" style="background: {{item.tone}};" bindtap="onOpenRoute" data-url="{{item.route}}">
+            <view class="hero-card__mist hero-card__mist--one"></view>
+            <view class="hero-card__mist hero-card__mist--two"></view>
+            <view class="hero-card__content">
+              <text class="hero-card__eyebrow">{{item.eyebrow}}</text>
+              <text class="hero-card__title">{{item.title}}</text>
+              <text class="hero-card__subtitle">{{item.subtitle}}</text>
+            </view>
+            <view class="hero-card__footer">
+              <text class="hero-card__note">{{item.note}}</text>
+              <text class="hero-card__cta">进入内容</text>
+            </view>
+          </view>
+        </swiper-item>
+      </swiper>
+    </view>
+
+    <view class="section">
+      <view class="surface-card checkin-card">
+        <view class="row-between">
+          <view>
+            <text class="tiny-label">今日陪伴</text>
+            <text class="checkin-card__title">女书学习社已为你准备好今日跟练</text>
+          </view>
+          <view class="checkin-card__seal">签</view>
+        </view>
+        <view class="metric-row checkin-card__metrics">
+          <view class="metric-chip">
+            <text class="metric-value">12</text>
+            <text class="metric-label">连续打卡</text>
+          </view>
+          <view class="metric-chip">
+            <text class="metric-value">78%</text>
+            <text class="metric-label">本周完成度</text>
+          </view>
+          <view class="metric-chip">
+            <text class="metric-value">6.4</text>
+            <text class="metric-label">平均停留分钟</text>
+          </view>
+        </view>
+        <view class="progress-bar">
+          <view class="progress-value" style="width: 78%;"></view>
+        </view>
+        <view class="row-between checkin-card__footer">
+          <text class="muted">目标是保持高于 6 分钟的沉浸式体验节奏。</text>
+          <view class="primary-button" bindtap="onOpenRoute" data-url="/pages/learning/index">立即打卡</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view>
+          <text class="section-title">四大核心入口</text>
+          <text class="section-subtitle">从认知、体验、消费到分享，形成完整闭环。</text>
+        </view>
+      </view>
+      <view class="feature-grid">
+        <view
+          wx:for="{{features}}"
+          wx:key="title"
+          class="surface-card feature-card"
+          bindtap="onOpenRoute"
+          data-url="{{item.route}}"
+        >
+          <view class="feature-card__symbol">{{item.symbol}}</view>
+          <text class="feature-card__title">{{item.title}}</text>
+          <text class="feature-card__subtitle">{{item.subtitle}}</text>
+          <text class="feature-card__metric">{{item.metric}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view>
+          <text class="section-title">瑶光故事集</text>
+          <text class="section-subtitle">人物、文化与在地风物持续更新，支持收藏、点赞与分享。</text>
+        </view>
+        <text class="section-link" bindtap="onOpenRoute" data-url="/pages/story/index">查看全部</text>
+      </view>
+      <view class="story-list">
+        <view
+          wx:for="{{stories}}"
+          wx:key="title"
+          class="surface-card story-card"
+          bindtap="onOpenRoute"
+          data-url="{{item.route}}"
+        >
+          <view class="row-between">
+            <text class="tag">{{item.tag}}</text>
+            <text class="story-card__meta">{{item.meta}}</text>
+          </view>
+          <text class="story-card__title">{{item.title}}</text>
+          <text class="story-card__summary">{{item.summary}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view>
+          <text class="section-title">非遗好物与预约</text>
+          <text class="section-subtitle">文创、电商、文旅与附码数字内容集中呈现。</text>
+        </view>
+        <text class="section-link" bindtap="onOpenRoute" data-url="/pages/market/index">进入商城</text>
+      </view>
+      <view class="goods-list">
+        <view
+          wx:for="{{goods}}"
+          wx:key="title"
+          class="outline-card goods-card"
+          bindtap="onOpenRoute"
+          data-url="{{item.route}}"
+        >
+          <text class="goods-card__meta">{{item.meta}}</text>
+          <text class="goods-card__title">{{item.title}}</text>
+          <text class="goods-card__summary">{{item.summary}}</text>
+          <view class="row-between goods-card__footer">
+            <text class="goods-card__price">{{item.price}}</text>
+            <text class="goods-card__cta">去看看</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view>
+          <text class="section-title">社区精选</text>
+          <text class="section-subtitle">从练习、刺绣到成品分享，让用户持续共创。</text>
+        </view>
+        <text class="section-link" bindtap="onOpenRoute" data-url="/pages/community/index">进入社区</text>
+      </view>
+      <view class="community-list">
+        <view
+          wx:for="{{communityPicks}}"
+          wx:key="title"
+          class="surface-card community-card"
+          bindtap="onOpenRoute"
+          data-url="{{item.route}}"
+        >
+          <text class="community-card__author">{{item.author}}</text>
+          <text class="community-card__title">{{item.title}}</text>
+          <text class="community-card__summary">{{item.summary}}</text>
+          <text class="community-card__stat">{{item.stat}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="surface-card unlock-card" bindtap="onOpenRoute" data-url="/pages/market/index">
+        <text class="tiny-label">实体联动</text>
+        <text class="unlock-card__title">购买实体产品后，扫描附码即可解锁隐藏数字内容</text>
+        <text class="unlock-card__summary">在小程序里领取专属故事、限定头像框与深度内容彩蛋。</text>
+        <text class="unlock-card__cta">查看解锁方式</text>
+      </view>
+    </view>
+  </view>
+</scroll-view>

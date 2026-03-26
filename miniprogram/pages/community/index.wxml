@@ -1,0 +1,80 @@
+<navigation-bar
+  title="瑶光社区"
+  back="{{false}}"
+  color="#243833"
+  background="rgba(251, 247, 239, 0.92)"
+></navigation-bar>
+
+<scroll-view class="page-scroll" scroll-y type="list">
+  <view class="page-shell community-page">
+    <view class="surface-card community-hero">
+      <text class="tiny-label">UGC 共创场</text>
+      <text class="community-hero__title">让书写、刺绣与日常感受，在社区里被看见和回应</text>
+      <text class="community-hero__summary">推荐与最新双流切换，支持点赞、评论、转发与快捷发布。</text>
+      <view class="row-between community-hero__footer">
+        <view class="tag-row">
+          <text class="tag">#今日练字</text>
+          <text class="tag">#手作共创</text>
+          <text class="tag">#活动回访</text>
+        </view>
+        <view class="primary-button" bindtap="onOpenPublish">参与发布</view>
+      </view>
+    </view>
+
+    <view class="feed-switch">
+      <view
+        class="feed-switch__item {{activeFeed === 'recommend' ? 'feed-switch__item--active' : ''}}"
+        bindtap="onSwitchFeed"
+        data-mode="recommend"
+      >
+        推荐
+      </view>
+      <view
+        class="feed-switch__item {{activeFeed === 'latest' ? 'feed-switch__item--active' : ''}}"
+        bindtap="onSwitchFeed"
+        data-mode="latest"
+      >
+        最新
+      </view>
+    </view>
+
+    <view class="post-list">
+      <view wx:for="{{posts}}" wx:key="id" class="surface-card post-card">
+        <view class="row-between">
+          <view>
+            <text class="post-card__author">{{item.author}}</text>
+            <text class="post-card__topic">{{item.topic}}</text>
+          </view>
+          <view class="post-card__badge">{{activeFeed === 'recommend' ? '推荐中' : '刚刚更新'}}</view>
+        </view>
+        <text class="post-card__title">{{item.title}}</text>
+        <text class="post-card__summary">{{item.summary}}</text>
+        <view class="post-card__gallery">
+          <view
+            wx:for="{{item.previews}}"
+            wx:key="label"
+            wx:for-item="preview"
+            class="post-card__preview"
+            style="background: {{preview.tone}};"
+          >
+            <text class="post-card__preview-text">{{preview.label}}</text>
+          </view>
+        </view>
+        <view class="row-between post-card__actions">
+          <text class="post-card__stat">{{item.comments}} 评论 · {{item.forwards}} 转发</text>
+          <view class="post-card__ops">
+            <text
+              class="post-card__op {{item.liked ? 'post-card__op--active' : ''}}"
+              bindtap="onToggleLike"
+              data-id="{{item.id}}"
+            >
+              赞 {{item.likes}}
+            </text>
+            <text class="post-card__op">评论</text>
+            <text class="post-card__op">转发</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

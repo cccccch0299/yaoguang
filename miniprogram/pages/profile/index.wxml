@@ -1,0 +1,68 @@
+<navigation-bar
+  title="我的"
+  back="{{false}}"
+  color="#243833"
+  background="rgba(251, 247, 239, 0.92)"
+></navigation-bar>
+
+<scroll-view class="page-scroll" scroll-y type="list">
+  <view class="page-shell profile-page">
+    <view class="surface-card profile-hero">
+      <view class="row-between">
+        <view>
+          <text class="profile-hero__name">瑶光同行者</text>
+          <text class="profile-hero__level">青绿等第 Lv.3</text>
+        </view>
+        <view class="profile-hero__seal">瑶</view>
+      </view>
+      <view class="metric-row profile-hero__metrics">
+        <view class="metric-chip">
+          <text class="metric-value">268</text>
+          <text class="metric-label">当前积分</text>
+        </view>
+        <view class="metric-chip">
+          <text class="metric-value">12</text>
+          <text class="metric-label">连续签到</text>
+        </view>
+        <view class="metric-chip">
+          <text class="metric-value">4</text>
+          <text class="metric-label">待使用权益</text>
+        </view>
+      </view>
+      <view class="row-between profile-hero__footer">
+        <text class="muted">积分可兑换折扣券、限定头像框和附码专属内容。</text>
+        <view class="primary-button" bindtap="onCheckIn">今日签到</view>
+      </view>
+    </view>
+
+    <view class="shortcut-grid">
+      <view
+        wx:for="{{shortcuts}}"
+        wx:key="title"
+        class="outline-card shortcut-card"
+        bindtap="onOpenRoute"
+        data-url="{{item.route}}"
+      >
+        <text class="shortcut-card__title">{{item.title}}</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <view>
+          <text class="section-title">日常任务</text>
+          <text class="section-subtitle">轻量互动系统与积分权益体系组合，提升回访频率。</text>
+        </view>
+      </view>
+      <view class="task-list">
+        <view wx:for="{{tasks}}" wx:key="title" class="surface-card task-card">
+          <view class="row-between">
+            <text class="task-card__title">{{item.title}}</text>
+            <text class="task-card__reward">{{item.reward}}</text>
+          </view>
+          <text class="task-card__summary">{{item.summary}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>
